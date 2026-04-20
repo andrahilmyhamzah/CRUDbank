@@ -1,12 +1,11 @@
-from time import time
+import os
+import time
 from . import Database
 from .Util import random_string
-import time
-import os
 
 def delete(no_transaksi):
     try:
-        with open(Database.DB_NAME, 'r') as file:
+        with open(Database.DB_NAME, 'r', encoding="utf-8") as file:
             lines = file.readlines()
             if no_transaksi > len(lines) or no_transaksi < 1:
                 print("Nomor transaksi tidak valid")
@@ -25,11 +24,11 @@ def update(no_transaksi, pk, date_add, nama, jumlah, jenis):
 
     data["pk"] = pk
     data["date_add"] = date_add
-    data["nama"] = nama + Database.TEMPLATE["nama"][len(nama):]
+    data["nama"] = nama.strip()
     data["jumlah"] = str(jumlah)
     data["jenis"] = jenis
 
-    data_str = f'{data["pk"]},{data["date_add"]},{data["nama"].strip()},{data["jumlah"]},{data["jenis"]}\n'
+    data_str = f'{data["pk"]},{data["date_add"]},{data["jumlah"]},{data["nama"]},{data["jenis"]}\n'
     
     try:
         with open(Database.DB_NAME, 'r+', encoding="utf-8") as file:
@@ -49,11 +48,11 @@ def create(nama, jumlah, jenis):
 
     data["pk"] = random_string(6)
     data["date_add"] = time.strftime("%Y-%m-%d-%H-%M-%S%z", time.gmtime())
-    data["nama"] = nama + Database.TEMPLATE["nama"][len(nama):]
+    data["nama"] = nama.strip()
     data["jumlah"] = str(jumlah)
     data["jenis"] = jenis
 
-    data_str = f'{data["pk"]},{data["date_add"]},{data["nama"].strip()},{data["jumlah"]},{data["jenis"]}\n'
+    data_str = f'{data["pk"]},{data["date_add"]},{data["jumlah"]},{data["nama"]},{data["jenis"]}\n'
     
     try:
         with open(Database.DB_NAME, 'a', encoding="utf-8") as file:
@@ -65,7 +64,8 @@ def create_first_data():
     nama = input("Nama\t\t: ")
     while True:
         try:
-            jumlah = int(input("Jumlah\t\t: "))
+            jumlah_input = input("Jumlah\t\t: ").replace('.', '')
+            jumlah = int(jumlah_input)
             break
         except ValueError:
             print("Jumlah harus angka, silahkan masukan jumlah lagi.")
@@ -80,21 +80,22 @@ def create_first_data():
 
     data["pk"] = random_string(6)
     data["date_add"] = time.strftime("%Y-%m-%d-%H-%M-%S%z", time.gmtime())
-    data["nama"] = nama + Database.TEMPLATE["nama"][len(nama):]
+    data["nama"] = nama.strip()
     data["jumlah"] = str(jumlah)
     data["jenis"] = jenis
 
-    data_str = f'{data["pk"]},{data["date_add"]},{data["nama"].strip()},{data["jumlah"]},{data["jenis"]}\n'
+    data_str = f'{data["pk"]},{data["date_add"]},{data["jumlah"]},{data["nama"]},{data["jenis"]}\n'
     print(data_str)
+    
     try:
         with open(Database.DB_NAME, 'w', encoding="utf-8") as file:
             file.write(data_str)
     except Exception as e:
-        print(f"Udah lah Gagal: {e}")
+        print(f"Pembuatan data awal gagal: {e}")
 
 def read(**kwargs):
     try:
-        with open(Database.DB_NAME, 'r') as file:
+        with open(Database.DB_NAME, 'r', encoding="utf-8") as file:
             content = file.readlines()
             jumlah_transaksi = len(content)
             if "index" in kwargs:
