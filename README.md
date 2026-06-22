@@ -1,9 +1,28 @@
-# Database Bank Sentral
+<div align="center">
+  <h1>Database Bank Sentral</h1>
+  <p>Aplikasi konsol berbasis Python untuk mengelola riwayat transaksi bank sentral dengan sistem CRUD menggunakan file teks murni sebagai basis data.</p>
+</div>
 
-Aplikasi konsol berbasis Python untuk mengelola data riwayat transaksi bank sentral. Mengimplementasikan siklus pemrosesan CRUD (Create, Read, Update, Delete) konvensional dengan menggunakan pemrosesan file teks murni sebagai penyimpan basis data.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-%3E%3D3.x-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Interface-CLI-lightgrey?logo=gnu-bash&logoColor=white" alt="Interface">
+</p>
 
-![Python](https://img.shields.io/badge/Python-%3E%3D3.x-3776AB?logo=python&logoColor=white)
-![Interface](https://img.shields.io/badge/Interface-CLI-lightgrey?logo=gnu-bash&logoColor=white)
+---
+
+Database Bank Sentral adalah aplikasi konsol berbasis Python untuk mengelola data riwayat transaksi bank sentral. Mengimplementasikan siklus pemrosesan CRUD (Create, Read, Update, Delete) konvensional menggunakan pemrosesan file teks murni (`data_transaksi.txt`) sebagai penyimpan basis data tanpa RDBMS.
+
+## Daftar Isi
+
+- [Fitur](#fitur)
+- [Konsep dan Arsitektur](#konsep-dan-arsitektur)
+- [Struktur Repository](#struktur-repository)
+- [Prasyarat](#prasyarat)
+- [Instalasi](#instalasi)
+- [Manajemen dan Operasional](#manajemen-dan-operasional)
+- [Lisensi](#lisensi)
+
+---
 
 ## Fitur
 
@@ -14,45 +33,88 @@ Aplikasi konsol berbasis Python untuk mengelola data riwayat transaksi bank sent
 | Update (Perbaiki Data) | Memodifikasi parameter nama, jumlah nominal, atau tipe transaksi pada entri spesifik berdasarkan nomor indeks data. |
 | Delete (Hapus Data) | Menghapus catatan transaksi secara permanen berdasarkan nomor indeks referensi. |
 
+---
+
 ## Konsep dan Arsitektur
 
-Program ini mengeksekusi logika I/O file secara langsung melalui operasi standar Python. Skrip menghindari pemakaian RDBMS dan menggunakan sistem penulisan baris pada berkas `data_transaksi.txt`. Seluruh operasi manipulasi teks dikoordinasikan oleh modul `CRUD` terpisah untuk menduplikasi interaksi manajemen basis data secara terisolasi.
+Program mengeksekusi logika I/O file secara langsung melalui operasi standar Python tanpa RDBMS, menggunakan sistem penulisan baris pada berkas `data_transaksi.txt`. Seluruh operasi manipulasi teks dikoordinasikan oleh modul `CRUD/` terpisah untuk mengisolasi logika manajemen basis data dari antarmuka navigasi utama.
+
+```text
++---------------------------+
+|    Pengguna (Konsol CLI)  |
++---------------------------+
+              |
+              v
++---------------------------+
+|         main.py           |
+|     (Menu Navigasi)       |
++---------------------------+
+              |
+              v
++---------------------------+
+|       Modul CRUD/         |
+|                           |
+|  Database.py   View.py    |
+|  Operasi.py    Util.py    |
++---------------------------+
+              |
+              v
++---------------------------+
+|    data_transaksi.txt     |
+|      (Flat File DB)       |
++---------------------------+
+```
+
+---
+
+## Struktur Repository
+
+```
+CRUDbank/
+├── main.py                  Entry point, menampilkan menu navigasi utama program.
+├── CRUD/
+│   ├── __init__.py          Berkas inisialisasi standar paket modul lokal Python.
+│   ├── Database.py          Fungsi inisialisasi awal dan validasi eksistensi berkas database.
+│   ├── Operasi.py           Fungsi I/O utama untuk membaca, menyisipkan, dan menimpa baris teks pada berkas penyimpanan.
+│   ├── View.py              Modul CLI untuk validasi penerimaan input pengguna dan pencetakan output tabel.
+│   └── Util.py              Fungsi pembantu independen untuk menghasilkan ID unik setiap transaksi.
+├── data_transaksi.txt       Basis data flat file yang menyimpan seluruh entri transaksi secara persisten.
+└── README.md
+```
+
+---
 
 ## Prasyarat
 
 | Komponen | Spesifikasi / Versi | Keterangan |
 | --- | --- | --- |
-| Lingkungan Eksekusi | Python 3.x | Diperlukan sebagai interpreter untuk mengeksekusi skrip program utama. |
+| Python | >= 3.x | Diperlukan sebagai interpreter untuk mengeksekusi skrip program. Tidak ada dependensi eksternal; seluruh modul yang digunakan adalah bagian dari pustaka standar Python. |
+
+---
 
 ## Instalasi
 
-1. Lakukan kloning repository atau unduh arsip proyek ke dalam komputer lokal:
 ```bash
-git clone [https://github.com/hilmyah/CRUDbank.git](https://github.com/hilmyah/CRUDbank.git)
+git clone https://github.com/hilmyah/CRUDbank.git
 cd CRUDbank
-
 ```
 
-## Struktur Direktori
+Tidak ada langkah instalasi dependensi tambahan; program hanya menggunakan modul bawaan Python.
 
-| Direktori/File | Fungsi |
-| --- | --- |
-| `main.py` | Titik masuk (entry point) utama untuk memulai program dan menampilkan menu navigasi antarmuka. |
-| `CRUD/` | Folder paket modul yang merangkum logika pemrosesan data sistem. |
-| `CRUD/__init__.py` | Berkas instruksi standar inisialisasi modul lokal Python. |
-| `CRUD/Database.py` | Fungsi utilitas untuk melakukan inisialisasi awal dan validasi eksistensi berkas database target. |
-| `CRUD/Operasi.py` | Fungsi instruksi I/O utama untuk membaca, menyisipkan, dan menimpa baris teks di dalam berkas penyimpanan. |
-| `CRUD/View.py` | Modul antarmuka baris perintah untuk validasi penerimaan masukan pengguna dan pencetakan luaran tabel. |
-| `CRUD/Util.py` | Fungsi pembantu independen untuk menghasilkan identifikasi unik transaksi. |
-| `data_transaksi.txt` | Basis data bentuk teks rata kiri yang menyimpan seluruh entri rekaman pengguna secara persisten. |
+---
 
 ## Manajemen dan Operasional
 
-Gunakan terminal atau command prompt, pastikan rute direktori menunjuk ke lokasi file root aplikasi, lalu eksekusi skrip utama:
+Pastikan direktori aktif terminal menunjuk ke root folder proyek, lalu eksekusi skrip utama:
 
 ```bash
 python main.py
-
 ```
 
-Sistem akan memuat menu pilihan teks interaktif. Berikan input berupa angka atau karakter yang sesuai dengan instruksi konsol untuk melakukan operasi database.
+Program akan memuat menu pilihan teks interaktif. Berikan input berupa angka yang sesuai dengan instruksi konsol untuk menjalankan operasi database.
+
+---
+
+## Lisensi
+
+Repository ini tidak memiliki berkas `LICENSE`. Status lisensi belum dideklarasikan secara resmi.
